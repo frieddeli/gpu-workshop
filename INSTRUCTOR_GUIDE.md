@@ -766,6 +766,10 @@ student needs to do all three steps.
 ======================================================================
 ```
 
+The same steps, with QR codes for both downloads, are in the README's
+student quick start and on the deck's "Before you connect" slide. Paste
+the `student-gpu` share link into the message where it says "invite link".
+
 ### 5.2 On the day: slide text
 
 Copy this onto a slide. Say the password out loud or write it on the

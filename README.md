@@ -43,7 +43,12 @@ Every lab checks its answer against PyTorch. It prints **PASS**, or a friendly *
 
 ## Student quick start
 
-**Before the workshop:** install VS Code with the **Remote - SSH**, **Python** and **Jupyter** extensions, and accept the instructor's Tailscale invite.
+**Before the workshop:**
+
+| Install | Then |
+|---|---|
+| <img src="docs/assets/readme/qr-tailscale.svg" width="110" alt="QR code for tailscale.com/download"><br>[Tailscale](https://tailscale.com/download) | Sign in with any Google, Microsoft, GitHub or Apple account. Open the invite link from the instructor and accept it, and `student-gpu` shows in your Tailscale machine list. |
+| <img src="docs/assets/readme/qr-vscode.svg" width="110" alt="QR code for code.visualstudio.com/download"><br>[VS Code](https://code.visualstudio.com/download) | Add three extensions: **Remote - SSH**, **Python** and **Jupyter**. Use Remote - SSH, not Remote - Tunnels. |
 
 **On the day:**
 1. In VS Code, run **Remote-SSH: Connect to Host**, enter `student@student-gpu`, choose Linux and type the password the instructor gives out.
