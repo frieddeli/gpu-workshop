@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="GPU Kernel Workshop logo: a 4 by 4 grid of tiles with one row and column highlighted">
+  <rect x="6" y="6" width="208" height="208" rx="36" fill="#1b1f2a"/>
+  <g fill="#3a4152">
+    <rect x="30" y="30" width="34" height="34" rx="7"/><rect x="72" y="30" width="34" height="34" rx="7"/><rect x="114" y="30" width="34" height="34" rx="7"/><rect x="156" y="30" width="34" height="34" rx="7"/>
+    <rect x="30" y="72" width="34" height="34" rx="7"/><rect x="156" y="72" width="34" height="34" rx="7"/>
+    <rect x="30" y="114" width="34" height="34" rx="7"/><rect x="72" y="114" width="34" height="34" rx="7"/><rect x="156" y="114" width="34" height="34" rx="7"/>
+    <rect x="30" y="156" width="34" height="34" rx="7"/><rect x="72" y="156" width="34" height="34" rx="7"/><rect x="156" y="156" width="34" height="34" rx="7"/>
+  </g>
+  <g fill="#4c8dff">
+    <rect x="72" y="72" width="34" height="34" rx="7"/><rect x="114" y="114" width="34" height="34" rx="7"/><rect x="114" y="156" width="34" height="34" rx="7"/>
+  </g>
+  <rect x="114" y="72" width="34" height="34" rx="7" fill="#ff7a45"/>
+</svg>
