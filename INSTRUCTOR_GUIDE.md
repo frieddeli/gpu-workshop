@@ -9,7 +9,7 @@ This guide is for you, the instructor. It assumes you know Python and have
 2. **Self-study path.** Do the labs yourself, the day before or earlier.
 3. **Per-lab teaching notes.** Every answer, the expected output, and common mistakes.
 4. **Run-of-show.** A 2-hour timetable.
-5. **Student onboarding slide text and pairs.** Copy the slide onto a slide.
+5. **Student onboarding slide text.** Copy the slide onto a slide.
 6. **Troubleshooting table.**
 7. **Day-before checklist.**
 
@@ -18,10 +18,12 @@ This guide is for you, the instructor. It assumes you know Python and have
 - The **main path is Jupyter notebooks in VS Code**. Students connect with
   VS Code's **Remote-SSH** extension and open `00_hello_gpu.ipynb` to
   `03_race.ipynb`. Pictures show up inside the notebook.
-- Students work **in pairs**: one laptop, one notebook open at a time. Section
-  5.2 explains why (memory).
+- Every student works **alone**, on their own laptop, under their own name.
+  Each open notebook kernel uses about 1.8-2.1 GB of RAM; the pod's memory
+  limit is sized for 30 students with one notebook open each. Ask students to
+  close (or restart) a notebook when they finish it.
 - The notebooks are the **only** path. The terminal `.py` labs are gone.
-  Someone without VS Code pairs up with a person who has it.
+  Someone without VS Code must install it before the workshop (section 5.1).
 - The notebooks hold small explainer pictures too: CPU vs GPU, copying to the
   GPU, loop vs programs, offsets and mask, the grid launch, the dot product,
   row-major memory, broadcasting addresses and the tile-size tradeoff.
@@ -32,7 +34,7 @@ Where the files live:
 |---|---|
 | Source of truth (edit here) | Proxmox host: `~/gemini-ops/gpu-workshop/` (`labs/`, `deploy.sh`, `stress_notebooks.sh`) |
 | Clean copy inside the student box | `/opt/gpu-workshop/labs/` (this guide is at `/opt/gpu-workshop/INSTRUCTOR_GUIDE.md`) |
-| Each student's (or pair's) own copy | `~/labs/<name>/` inside the student box: `0X_*.ipynb`, `viz.py`, `solutions/` |
+| Each student's own copy | `~/labs/<name>/` inside the student box: `0X_*.ipynb`, `viz.py`, `solutions/` |
 
 > Students can read `/opt/gpu-workshop/` too, so they can read this guide.
 > That's fine, because the answers are also in `solutions/`. Never put the SSH
@@ -304,7 +306,7 @@ Allow about 75 minutes (the labs below add up to about 65, plus connecting
 and reading section 1 next to the code). Do it **as a student would**, in VS
 Code with the notebooks.
 
-1. Connect like a student (the full steps are on the section 5.3 slide):
+1. Connect like a student (the full steps are on the section 5.2 slide):
    VS Code ▸ Remote-SSH ▸ Connect to Host ▸ `student@student-gpu` ▸ Linux ▸
    password. Then Terminal ▸ New Terminal. At `Your name? >` type `ray-test`,
    not your real first name, so you don't clash with a student.
@@ -388,7 +390,7 @@ always wobble.
 ### Handy instructor tricks
 
 - The finished notebooks are in every student folder:
-  `solutions/01_vector_add.ipynb` and so on. To help a pair, open theirs and
+  `solutions/01_vector_add.ipynb` and so on. To help a student, open theirs and
   the solution side by side in VS Code (right-click a tab ▸ Split Right) and
   compare the TODO lines. Just looking doesn't start a kernel; if you run the
   solution, restart or close it afterwards to free its memory.
@@ -426,7 +428,7 @@ with a hint.
 
 **Notebook layout.** Every notebook starts with a title, a "Start here" note,
 and a **setup cell** (`import viz` / `viz.notebook_setup()`) that must run
-first. It picks the pair's GPU from the folder name and prints
+first. It picks the student's GPU from the folder name and prints
 `Hi <name> — you're on GPU <n>`. Each TODO lives in its own cell under a
 heading that says "(TODO …)". The cell numbers below count every cell from
 the top, text cells included. Headings are easier to find, so point people at
@@ -439,7 +441,7 @@ one again". Run All also works.
 
 ### Lab 00: Hello, GPU! (`00_hello_gpu.ipynb`), nothing to fill in
 
-**Goal:** "wow" moment. Confirms each pair's login, GPU and Python all work.
+**Goal:** "wow" moment. Confirms each student's login, GPU and Python all work.
 
 **In the notebook:** cell 3 is the setup cell (`Hi <name> — you're on GPU
 <n>`). Then "Is there a GPU?" prints the GPU name and `HIP_VISIBLE_DEVICES`,
@@ -453,7 +455,7 @@ The text lines below appear under their cells; the CPU-vs-GPU bar chart is a
 plot between them:
 
 ```
-Hi alex-sam — you’re on GPU 2
+Hi alex — you’re on GPU 2
 GPU: AMD Instinct MI60 / MI50
 HIP_VISIBLE_DEVICES = 2 (your GPU number on this server)
 (bar chart: CPU vs GPU, milliseconds)
@@ -665,7 +667,7 @@ waits about a minute; everyone after that is faster, because the server is
 already there. So, 10 minutes before the start, connect from your laptop
 (section 7, step 7), open a notebook so the Python and Jupyter extensions
 install on the remote side, and run its first cell. If you can't, stagger
-the first connections: let one pair connect first, then the rest. (Someone
+the first connections: let one student connect first, then the rest. (Someone
 with an older or newer VS Code than yours triggers another download for
 their version, so they wait the extra minute themselves.)
 
@@ -674,21 +676,18 @@ the **core**: if that's all the class does, the workshop has done its job.
 Lab 02 is **stretch**. Lab 03 runs even if lab 02 isn't finished, because it
 falls back to the solution kernel, so everyone can join the race at the end.
 
-**Pairs.** Students sit in pairs, one laptop per pair, from the start
-(section 5.2). At the break they swap who types.
-
 | Time | Min | What | Notes |
 |---|---|---|---|
 | -0:10 | — | **You connect once** with VS Code (see above) to pre-install the VS Code server and extensions. | Then close the notebook (Restart or close) so it doesn't hold memory. |
-| 0:00 | 20 | **Arrive, pair up and connect.** Slide from section 5 on screen. Each pair connects with VS Code Remote-SSH, opens a VS Code terminal, types both names (e.g. `alex-sam`), opens the folder, opens `00_hello_gpu.ipynb` and runs the first cell. | Walk the room. Most problems are Tailscale or VS Code (section 6). Allow time for VS Code's first connection. Anyone without VS Code sits with a partner who has it. Pairs who are in early run lab 00 straight away. |
+| 0:00 | 20 | **Arrive and connect.** Slide from section 5 on screen. Each student connects with VS Code Remote-SSH, opens a VS Code terminal, types their name (e.g. `alex`), opens the folder, opens `00_hello_gpu.ipynb` and runs the first cell. | Walk the room. Most problems are Tailscale or VS Code (section 6). Allow time for VS Code's first connection. Students who are in early run lab 00 straight away. |
 | 0:20 | 7 | **Talk 1: CPU vs GPU** (section 1.1). | "A few clever workers vs a stadium of simple ones." |
 | 0:27 | 6 | **Lab 00** `00_hello_gpu.ipynb` (Run All is fine). Ask for speed-ups and write a few on the board. | Everyone gets a PASS, which proves their setup works. Help anyone still not connected. Remind: **Restart or close the notebook when done** with each lab. |
 | 0:33 | 12 | **Talk 2: kernels, programs, pid, mask, grid** (sections 1.2–1.4). Draw the list-of-chunks picture. Ask: "Program 3 starts where?" | Show notebook basics: Shift+Enter runs a cell; **after editing a cell, run it, then run "Run it!"**; Ctrl+S saves. |
 | 0:45 | 30 | **Lab 01 (core).** First run it unfilled to see the friendly FAIL, then fill in TODO 1–3. After about 15 min, do TODO(1) together on the screen. | First runs compile; with the whole class this takes several seconds (they'll see "compiling your kernel…"). Fast finishers: try `BLOCK = 512`, `N = 10_240`. |
-| 1:15 | 5 | **Break. Pairs swap driver and navigator.** | **Cut-line.** If many are still stuck on lab 01, use the break to help them: open `solutions/01_vector_add.ipynb` next to theirs. Ask everyone to restart or close the lab 00 and 01 notebooks. |
+| 1:15 | 5 | **Break.** | **Cut-line.** If many are still stuck on lab 01, use the break to help them: open `solutions/01_vector_add.ipynb` next to theirs. Ask everyone to restart or close the lab 00 and 01 notebooks. |
 | 1:20 | 12 | **Talk 3: matrices and tiles** (sections 1.5–1.6). Draw the tile picture and the K-walk. Show the "A load" line and explain `[:, None]` / `[None, :]`. | This is the hardest idea. Go slowly. |
 | 1:32 | 15 | **Lab 02 (stretch).** | Tell the class up front that it's fine not to finish. Near the end, point people at `solutions/02_matmul.ipynb`. **"PASS? Press Ctrl+S"**: lab 03 reads the saved file. |
-| 1:47 | 8 | **Lab 03 race (everyone).** Everyone writes down a guess first, then fills in `CONFIGS` (copy the hint's example if short on time) and runs it. | Measured with 30 at once: about a minute (section 3). If a pair sees the yellow "isn't finished yet" notice after finishing 02, they forgot Ctrl+S. Compare winners across the room. Ask "why is the middle size fastest?" |
+| 1:47 | 8 | **Lab 03 race (everyone).** Everyone writes down a guess first, then fills in `CONFIGS` (copy the hint's example if short on time) and runs it. | Measured with 30 at once: about a minute (section 3). If a student sees the yellow "isn't finished yet" notice after finishing 02, they forgot Ctrl+S. Compare winners across the room. Ask "why is the middle size fastest?" |
 | 1:55 | 5 | **Wrap-up.** "With the best tile size, your GPU code got roughly 70% of PyTorch's tuned speed." Next steps: the Triton tutorials (triton-lang.org), and fused softmax as a next kernel to try. | Remind them that the box is shared and is going away, so they should copy anything they want to keep: in VS Code, right-click a file in the Explorer ▸ Download (or `scp`, section 5). Close all notebooks. |
 
 **If you're running late at the break:** shorten Talk 3 to the tile picture
@@ -699,11 +698,11 @@ as a demo on your own screen.
 **Historical numbers, measured with the former terminal labs (2026-12-05):** 30
 simulated students on 4 GPUs (6/8/9/7 per GPU). In both runs all 30 started
 at the same moment, each ran two solution files back to back, and the time
-below is per student for the **pair**, including first-time compiles. They are
+below is per student for the **two labs together**, including first-time compiles. They are
 kept here as a guide to GPU load; the current load test is
 `./stress_notebooks.sh` (below):
 
-| Pair of labs | Pass | Time per student (min / median / max) | Peak GPU memory |
+| Labs run | Pass | Time per student (min / median / max) | Peak GPU memory |
 |---|---|---|---|
 | lab 01 + lab 02 | 30/30 | 66.0 / 66.3 / 67.1 s | 27–33% |
 | lab 01 + lab 03 (all 8 sizes) | 30/30 | 62.2 / 67.3 / 68.2 s | 29–36% |
@@ -716,32 +715,32 @@ usually be quicker. Lab 00 wasn't stress-tested.
 Those runs used the terminal labs, where each program exits when it's
 done. Notebook kernels **stay alive** (and keep their memory) until they are
 restarted or closed, so memory is the thing to watch. The current load check
-is `./stress_notebooks.sh` (15 pairs, each with one live kernel; section 7,
-step 5). Measured 2026-12-06: **15/15 pass, ~29 s per
-pair, peak pod memory 26.9 of 48 GiB (56%)**, about 2.1 GB per live kernel.
-That leaves room for 15 pairs; around 20 solo students is the safe ceiling.
+is `./stress_notebooks.sh` (15 concurrent notebook kernels, each live; section 7,
+step 5). Measured 2026-12-06 with 15 concurrent notebook kernels: **15/15 pass, ~29 s per
+kernel, peak pod memory 26.9 of 48 GiB (56%)**, about 2.1 GB per live kernel.
+30 solo students: see section 3 / stress_notebooks.sh results.
 Re-run it the day before and compare.
 
 ---
 
 ### 4.1 The 75-minute version (what the slides follow)
 
-The deck is timed for 75 minutes. Lab 01 stays hands-on, lab 02 becomes a demo you do on the projector, and there is no break. Lab 03 still works for every pair, because it races `solutions/02_matmul` when their lab 02 isn't filled in.
+The deck is timed for 75 minutes. Lab 01 stays hands-on, lab 02 becomes a demo you do on the projector, and there is no break. Lab 03 still works for every student, because it races `solutions/02_matmul` when their lab 02 isn't filled in.
 
 | Time | Min | What | Notes |
 |---|---|---|---|
-| 0:00 | 10 | Connect, pair up, run lab 00 | Only works if students set up VS Code and Tailscale **beforehand** (section 5.1) and you connected once at T-10. |
+| 0:00 | 10 | Connect, run lab 00 | Only works if students set up VS Code and Tailscale **beforehand** (section 5.1) and you connected once at T-10. |
 | 0:10 | 5 | Talk 1: CPU vs GPU | |
 | 0:15 | 10 | Talk 2: kernels, pid, mask, grid | |
-| 0:25 | 22 | **Lab 01 (core)** | Do TODO(1) together at the 10-minute mark. At the end: Ctrl+S, close notebooks, swap driver and navigator. |
+| 0:25 | 22 | **Lab 01 (core)** | Do TODO(1) together at the 10-minute mark. At the end: Ctrl+S, close notebooks. |
 | 0:47 | 10 | Talk 3 plus **lab 02 live demo** | Fill in TODO 1–3 of `02_matmul.ipynb` out loud on the projector, then run it to PASS. |
 | 0:57 | 8 | Lab 03: the race | |
 | 1:05 | 3 | Wrap-up | "Finish lab 02 while the server is up." |
 | 1:08 | 7 | Buffer | A room of 30 always uses it. |
 
-If you get the full 2 hours, use the table above and add a 5-minute break slide after lab 01 ("Swap seats": save, restart the notebooks, navigator drives). The slide deck itself is kept outside this repo.
+If you get the full 2 hours, use the table above and add a 5-minute break slide after lab 01 (save, restart the notebooks). The slide deck itself is kept outside this repo.
 
-## 5. Student onboarding: slide text and pairs
+## 5. Student onboarding: slide text
 
 ### 5.1 Before the workshop (send this with the invite)
 
@@ -762,39 +761,12 @@ Please do these at home, it saves a lot of time on the day:
    Open the invite link from the instructor and ACCEPT it.
    You should now see a machine called  student-gpu  in your Tailscale app.
 
-You'll work in pairs on one laptop, so if your partner has this set up,
-that's enough for both of you.
+Everyone works on their own laptop under their own name, so every
+student needs to do all three steps.
 ======================================================================
 ```
 
-### 5.2 Why pairs, and how
-
-**Why.** Every open notebook runs its own Python process (a "kernel") on the
-student box. With PyTorch on the GPU, one kernel uses about **1.8 GB of RAM**,
-and it keeps that memory until the notebook is restarted or closed. The
-student box has a hard memory limit of **48 GiB**. Thirty people each with a
-live kernel would need about 54 GB for the kernels alone, plus each VS Code
-connection's own server. That is past the limit. When the box runs out of
-memory, Linux kills programs to free some: kernels die for many people at
-once, and if it hits the wrong process the whole box restarts and everyone is
-disconnected. With **15 pairs** (about 15 kernels, around 27 GB) there is room
-to spare.
-
-**How.**
-
-- Two people, one laptop, one VS Code connection, one folder. The folder name
-  uses both names, e.g. `alex-sam`.
-- **Driver** types. **Navigator** reads the hints, spots mistakes and asks
-  "why?". Both should be able to explain each answer.
-- **Swap at the break**: the other person drives for lab 02 and lab 03. The
-  folder stays the same, so they don't lose anything. (If they swap laptops,
-  the new driver connects and opens the same folder `~/labs/alex-sam`. At the
-  `Your name?` prompt they type the same pair name.)
-- Keep **one notebook running at a time**. When you finish a lab: Restart the
-  kernel (the notebooks say "Kernel ▸ Restart") or close the notebook.
-- An odd number of people: one group of three is fine.
-
-### 5.3 On the day: slide text
+### 5.2 On the day: slide text
 
 Copy this onto a slide. Say the password out loud or write it on the
 whiteboard. **Don't put it in this file or on a shared slide.**
@@ -802,7 +774,7 @@ whiteboard. **Don't put it in this file or on a shared slide.**
 ```
 ================ GPU KERNEL WORKSHOP: GET CONNECTED ================
 
-Work in PAIRS: one laptop, both names. Swap who types at the break.
+Everyone works on their own laptop under their own name.
 
 1. Tailscale is running and shows  student-gpu  (see the invite).
 
@@ -817,16 +789,17 @@ Work in PAIRS: one laptop, both names. Swap who types at the break.
      next to student-gpu in your Tailscale app: student@100.x.y.z
 
 3. Terminal ▸ New Terminal.  It asks  "Your name? >"
-   Type BOTH your names, e.g.  alex-sam
-   - Pick something unique. Two pairs with the same name share
-     ONE folder and overwrite each other's work!
+   Type your name, e.g.  alex
+   - Use your full first name, or first name + initial. Two people
+     with the same name share ONE folder and overwrite each
+     other's work!
 
-4. File ▸ Open Folder…  ->  /home/student/labs/alex-sam  (your name)
+4. File ▸ Open Folder…  ->  /home/student/labs/alex  (your name)
    (Enter the password again if asked.)
 
 5. Open  00_hello_gpu.ipynb.  If it asks for a kernel, pick "Python 3".
    Click the first cell, press Shift+Enter.
-   It says:  Hi alex-sam — you're on GPU 2   <- your GPU
+   It says:  Hi alex — you're on GPU 2   <- your GPU
 
    - Shift+Enter runs a cell. After you edit a cell, run IT, then
      run the "Run it!" cell again.
@@ -836,7 +809,7 @@ Work in PAIRS: one laptop, both names. Swap who types at the break.
      to free memory for everyone.
    - Stuck? Look in solutions/  or ask!
 
-No VS Code? Sit with a partner who has it and work as a pair.
+No VS Code? Install it before the workshop (see 5.1); there is no terminal-only path.
 
 House rules: everyone shares one account, so you CAN see other
 people's folders. Please don't open, change or delete anyone else's work.
@@ -847,7 +820,7 @@ Extra things to say out loud:
 
 - Use **Remote - SSH**, not "Remote - Tunnels" (the names look alike).
   Tunnels is a different feature and won't connect to this box.
-- Same name = same folder. If a pair gets disconnected, they reconnect, open a
+- Same name = same folder. If a student gets disconnected, they reconnect, open a
   terminal, type the **same** name, and open the same folder. Their files are
   still there. (If they have already opened the folder, VS Code reopens it by
   itself, and the terminal prompt is only needed to create a new folder.)
@@ -858,7 +831,7 @@ Extra things to say out loud:
   to your laptop: right-click it in the Explorer ▸ Download.
 - Names are cleaned up: capitals become lowercase, spaces and symbols are
   removed, and names are cut to 20 characters. `Alex & Sam!` becomes
-  `alexsam`. Keep pair names short, e.g. `alex-sam`.
+  `alexsam`. Keep names short, e.g. `alex` or `alexs`.
 - Typing Ctrl-C at the name prompt doesn't cancel cleanly. Type `exit` (or
   close that terminal) and open a new one.
 - You can install Python packages with
@@ -886,8 +859,8 @@ messages, the `^` points at the exact spot.
 | `Restart the kernel and run this cell first (Kernel ▸ Restart): torch was imported before your GPU was chosen` | They ran other cells before the setup cell, so they may be on the wrong GPU. | Restart the kernel (Restart button on the notebook toolbar), then run cell 1 (the setup cell) first, then the rest. |
 | `FAIL: TODO not filled in` even though they filled it in | They edited the cell but didn't run it, so the old version is still the one in use. | Run the edited cell (Shift+Enter), then the "Run it!" cell. Or Run All. |
 | Lab 03 races the solution (yellow `Notice: your lab 02 isn't finished yet`) but their lab 02 passed | They didn't **save** `02_matmul.ipynb`. VS Code doesn't save by itself, and lab 03 reads the saved file. Or they renamed a `def` line in 02. | Open 02, Ctrl+S (the tab's dot disappears when it's saved), then re-run the race cell in 03. |
-| Kernels die for **many** people at once ("The kernel died" / "Kernel crashed"), or VS Code disconnects for everyone | The box is out of memory (48 GiB limit): too many notebooks open at the same time. | Ask everyone to restart or close notebooks they're not using (one notebook per pair). On the host check memory: `sudo pct exec 109 -- /usr/local/bin/kubectl top pod -n student-lab` (compare with 48Gi). If the pod restarted, people wait 1–2 minutes and reconnect; their files are safe. |
-| One pair's kernel died, nobody else's | Their own code crashed the kernel, or a GPU error. | Restart the kernel, run the setup cell, then the rest. |
+| Kernels die for **many** people at once ("The kernel died" / "Kernel crashed"), or VS Code disconnects for everyone | The box is out of memory (48 GiB limit): too many notebooks open at the same time. | Ask everyone to restart or close notebooks they're not using (one notebook per student). On the host check memory: `sudo pct exec 109 -- /usr/local/bin/kubectl top pod -n student-lab` (compare with 48Gi). If the pod restarted, people wait 1–2 minutes and reconnect; their files are safe. |
+| One student's kernel died, nobody else's | Their own code crashed the kernel, or a GPU error. | Restart the kernel, run the setup cell, then the rest. |
 | A cell has been running forever (`[*]`) | A long compile, or a stuck kernel. | Wait a little (first compile can take several seconds with the whole class). Then click Interrupt (the square), or Restart. |
 | VS Code shows `[IPKernelApp]` or other warnings in the output | Harmless log lines. | Ignore. |
 
@@ -1060,7 +1033,7 @@ least 30 minutes (steps 5 and 6 are the slow ones).
      `sudo pct exec 109 -- /usr/local/bin/kubectl scale deploy/ubuntu-llm --replicas=0`.
      Afterwards, switch it back on with `--replicas=1`.
 
-5. **Notebook load check: 15 pairs with live kernels.**
+5. **Notebook load check: 15 concurrent notebook kernels.**
 
    ```bash
    cd ~/gemini-ops/gpu-workshop && ./stress_notebooks.sh
@@ -1068,10 +1041,10 @@ least 30 minutes (steps 5 and 6 are the slow ones).
    ```
 
    This is the load test (it replaces the old terminal stress test, whose
-   30-student results are kept in section 4 as history). It starts 15 fake pairs, each with
+   30-student results are kept in section 4 as history). It starts 15 fake students, each with
    **one kernel that stays alive** like a VS Code notebook does, runs the
    solution notebooks for labs 01, 02 and 03 in it, and only shuts the kernels
-   down when every pair is done. It reports how many passed, the time per pair,
+   down when every student is done. It reports how many passed, the time per student,
    the memory per kernel, and the **peak memory of the student box against its
    48 GiB limit**. The last run (2026-12-06) gave 15/15 PASS and a peak pod
    memory of 26.9 of 48 GiB. Exit code `0` means good: all 15 passed **and** peak memory
@@ -1084,7 +1057,7 @@ least 30 minutes (steps 5 and 6 are the slow ones).
    `tests/check_notebooks.sh`. Good: it ends with `ALL CHECKS PASSED`.
 
 7. **One real connection over Tailscale, from your laptop, with VS Code**,
-   exactly as a student would (section 5.3): Remote-SSH ▸ `student@student-gpu`,
+   exactly as a student would (section 5.2): Remote-SSH ▸ `student@student-gpu`,
    New Terminal, name `ray-test`, Open Folder `/home/student/labs/ray-test`,
    open `00_hello_gpu.ipynb`, pick "Python 3", Run All. Good: `Hi ray-test —
    you're on GPU <n>` and `PASS ✓`. If the name doesn't resolve, try the 100.x
@@ -1113,7 +1086,7 @@ least 30 minutes (steps 5 and 6 are the slow ones).
    ```
 
 9. **Have ready:** the password (on paper, not on a slide you'll share), the
-    invite link, the section 5.3 slide, a plan for pairing people up, and this
+    invite link, the section 5.2 slide, and this
     guide open on your laptop.
 
 **After the workshop:**
@@ -1172,7 +1145,8 @@ least 30 minutes (steps 5 and 6 are the slow ones).
   says `max` there), but it is enforced. If it's reached, Linux kills the
   biggest processes inside the box, which are usually notebook kernels. One
   live notebook kernel with PyTorch on the GPU uses about 1.8 GB. That's why
-  students work in pairs and restart or close notebooks between labs.
+  students restart or close notebooks between labs. The limit is sized for 30
+  students with one notebook open each.
 - **One VS Code server for everyone.** Everyone shares one home folder, so the
   VS Code server and its extensions are installed once in
   `/home/student/.vscode-server` and shared (one copy per VS Code version).

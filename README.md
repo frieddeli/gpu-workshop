@@ -26,7 +26,7 @@
 
 ---
 
-Students work in pairs. They connect to a shared GPU server with **VS Code Remote-SSH**, open Jupyter notebooks and fill in `# TODO` blanks in [Triton](https://triton-lang.org) kernels, which are GPU kernels written in Python. By the end they have written a vector add and a tiled matrix multiply, and raced their own matmul against PyTorch.
+Each student works alone on their own laptop. They connect to a shared GPU server with **VS Code Remote-SSH**, open Jupyter notebooks and fill in `# TODO` blanks in [Triton](https://triton-lang.org) kernels, which are GPU kernels written in Python. By the end they have written a vector add and a tiled matrix multiply, and raced their own matmul against PyTorch.
 
 ## The labs
 
@@ -47,12 +47,12 @@ Every lab checks its answer against PyTorch. It prints **PASS**, or a friendly *
 
 **On the day:**
 1. In VS Code, run **Remote-SSH: Connect to Host**, enter `student@student-gpu`, choose Linux and type the password the instructor gives out.
-2. Open a terminal (**Terminal ▸ New Terminal**) and type your name when asked, for example `alex-sam` for a pair. That creates your own folder, `~/labs/<name>/`, and assigns you a GPU.
+2. Open a terminal (**Terminal ▸ New Terminal**) and type your name when asked, for example `alex`. Use your full first name, or first name + initial, because two people with the same name share a folder. That creates your own folder, `~/labs/<name>/`, and assigns you a GPU.
 3. Use **File ▸ Open Folder** and open `/home/student/labs/<name>`.
 4. Open `00_hello_gpu.ipynb`, pick the **Python 3** kernel if asked, and run the first cell. It tells you which GPU you're on.
 5. Save often with **Ctrl+S**, because lab 03 reads your saved lab 02. When you finish a lab, use **Kernel ▸ Restart** or close the notebook so the memory is freed for others.
 
-**No VS Code?** Pair up with someone who has it set up.
+**No VS Code?** Install it before the workshop (see above); there is no terminal-only path.
 
 ## Teaching it
 
