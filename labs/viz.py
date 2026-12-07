@@ -21,6 +21,7 @@ Jupyter notebooks (the .ipynb labs) use these instead:
                                    crashes into a FAIL + hint (no traceback)
   stop(message)                    print FAIL + message and stop the cell
   get_lab02_matmul()               lab 03: your matmul from lab 02 (or the solution)
+  who_wrote(n, block)              lab 01: which program wrote which slot
 """
 import contextlib
 import functools
@@ -522,6 +523,50 @@ def todo_guard(fn):
 # Jupyter notebooks
 # --------------------------------------------------------------------------
 GPUS = 4  # GPUs in the server; must match the login hook (zz-workshop.sh)
+
+
+@functools.lru_cache(maxsize=None)
+def _who_kernel():
+    import triton
+    import triton.language as tl
+
+    @triton.jit
+    def who_kernel(out_ptr, n, BLOCK: tl.constexpr):
+        # The same offsets and mask as add_kernel, but each program stores
+        # its own pid instead of x + y.
+        pid = tl.program_id(0)
+        offsets = pid * BLOCK + tl.arange(0, BLOCK)
+        mask = offsets < n
+        pids = tl.zeros((BLOCK,), dtype=tl.float32) + pid
+        tl.store(out_ptr + offsets, pids, mask=mask)
+
+    return who_kernel
+
+
+def who_wrote(n: int = 20, block: int = 8) -> None:
+    """Lab 01: run a tiny add_kernel look-alike where every program writes its
+    own pid, then print which program filled which slot (read back from the
+    GPU). Slots past the end start as NaN; a correct mask leaves them alone."""
+    import torch
+    import triton
+    programs = triton.cdiv(n, block)
+    space = torch.full((programs * block,), float("nan"), device="cuda")
+    _who_kernel()[(programs,)](space, n, BLOCK=block)
+    got = space.cpu().tolist()
+    console.print(f"[bold]{n} numbers, BLOCK = {block}: {programs} programs[/]")
+    for p in range(programs):
+        lo, hi = p * block, p * block + block - 1
+        color = COLORS[p % len(COLORS)]
+        cells = ["·" if math.isnan(v) else str(int(v))
+                 for v in got[lo:hi + 1]]
+        line = Text(f"  program {p}  slots {lo:>2}–{hi:<2}  ")
+        line.append(" ".join(f"{c:>2}" for c in cells), style=color)
+        off = cells.count("·")
+        if off:
+            line.append(f"  ← mask: {off} past the end", style="red")
+        console.print(line)
+    console.print("[dim]Each slot shows the pid of the program that wrote it "
+                  "(· = nobody wrote it).[/]")
 
 
 class WorkshopStop(Exception):
